@@ -1,0 +1,42 @@
+### Health check
+GET http://127.0.0.1:8000/health
+
+### Valid Request
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 101,
+  "message": "I want to cancel my appointment",
+  "language": "en"
+}
+
+### Invalid ID
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": -1,
+  "message": "I want to cancel my appointment",
+  "language": "en"
+}
+
+### Empty Message
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 1,
+  "message": "  ",
+  "language": "en"
+}
+
+### Invalid Language
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 1,
+  "message": "Hello",
+  "language": "fr"
+}
