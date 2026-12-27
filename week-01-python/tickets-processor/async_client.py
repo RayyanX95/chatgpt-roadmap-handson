@@ -1,6 +1,14 @@
 import asyncio
+import os
 
 import httpx
+from dotenv import load_dotenv
+
+# Loads variables from .env into the system environment
+load_dotenv()
+
+model_name = os.getenv("OPENAI_MODEL")
+print("model_name", model_name)
 
 
 class APIClient:

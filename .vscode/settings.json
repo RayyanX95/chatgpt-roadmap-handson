@@ -1,0 +1,3 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/week-01-python/tickets-processor/.venv/bin/python"
+}

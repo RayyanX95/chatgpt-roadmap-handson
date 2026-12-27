@@ -1,22 +1,25 @@
 import json
+from contextlib import asynccontextmanager
 
+from classifier import get_classifier
 from fastapi import Depends, FastAPI
-
-from classifier import fake_classifier, get_classifier
 from models import Classifier, TicketRequest, TriageResponse
+from openai import AsyncOpenAI
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.openai = AsyncOpenAI()
+    yield
+    await app.state.openai.close()
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.get("/health")
 def health_check():
     return {"status": "ok", "code": 200}
-
-
-# app.dependency_overrides[get_classifier] = lambda: fake_classifier
-# Equivalent to:
-# def get_fake_classifier():
-#     return fake_classifier
 
 
 @app.post("/triage", status_code=200, response_model=TriageResponse)
@@ -27,6 +30,3 @@ async def triage_ticket(
     data = json.loads(result)
 
     return TriageResponse(intent=data["intent"], id=ticket.id)
-
-
-# app.dependency_overrides.clear()

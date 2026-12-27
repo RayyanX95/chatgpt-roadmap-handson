@@ -1,7 +1,7 @@
 ### Health check
 GET http://127.0.0.1:8000/health
 
-### Valid Request
+### Task 5.5 · 101 (en) · Expected 200 OK, intent = cancel
 POST http://127.0.0.1:8000/triage
 Content-Type: application/json
 
@@ -9,6 +9,56 @@ Content-Type: application/json
   "id": 101,
   "message": "I want to cancel my appointment",
   "language": "en"
+}
+
+### Task 5.5 · 102 (ar) · Expected 200 OK, intent = reschedule
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 102,
+  "message": "أريد تغيير موعد الحجز",
+  "language": "ar"
+}
+
+### Task 5.5 · 103 (en) · Expected 200 OK, intent = policy
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 103,
+  "message": "What is your refund policy?",
+  "language": "en"
+}
+
+### Task 5.5 · 104 (ar) · Expected 200 OK, intent = policy
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 104,
+  "message": "ما هي سياسة الاسترجاع؟",
+  "language": "ar"
+}
+
+### Task 5.5 · 105 (en) · Expected 200 OK, intent = unknown
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 105,
+  "message": "Tell me a funny joke",
+  "language": "en"
+}
+
+### Task 5.5 · 106 (ar) · Expected 200 OK, intent = cancel
+POST http://127.0.0.1:8000/triage
+Content-Type: application/json
+
+{
+  "id": 106,
+  "message": "أريد إلغاء الاشتراك",
+  "language": "ar"
 }
 
 ### Invalid ID
